@@ -30,21 +30,15 @@ The goal of the competitions portal is to provide a way to streamline how ACM AI
 - The match history page has no UI at all at the moment
 - The upload submission section has a bug where it displays the incorrect remaining time until the submission deadline 
 - A help button to trigger some sort of modal, drawer, or dialogue that provides information about the competition `metadata`. This info can be pulled from the API like so: 
+- PLEASE PLEASE PLEASE test for any runtime errors. This can happen sometimes if there's a null state value that is used in another component. So when designing components, keep that in mind!
+ ` 
+getMetaData(competitionName).then((res) => {
+    setMetaData(res.data);
+})`
 
-`
-
-const getCompMetaData = async () => {
-
-        getMetaData(competitionName).then((res) => {
-
-            setMetaData(res.data);
-
-        })
-
-}`
 
 ## How does the state management work for the portal?
-The idea is that upon first page load, the app needs to check for user authentication. If the user isn't registered for the competition, they receive a prompt to participate. If verified, the user has the ability to form their own team or join one. 
+The idea is that upon first page load, the app needs to check for user authentication. If the user isn't registered for the competition, they receive a prompt to participate. If verified, the portal will the give the user the ability to form their own team or join one. 
 
 ### If a user joins a team
 The page will force a partial reload of the stats and other data to retrieve the teamInfo and ranking information from the MongoDB schemas. 
@@ -52,3 +46,6 @@ other interactions such as making a submission and navigation between pages will
 
 ### If a user leave a team
 The page will again force a reload to reset the page to the default screen to join a team or make a new one.
+
+
+
