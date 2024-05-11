@@ -30,11 +30,12 @@ The goal of the competitions portal is to provide a way to streamline how ACM AI
 - The match history page has no UI at all at the moment
 - The upload submission section has a bug where it displays the incorrect remaining time until the submission deadline 
 - A help button to trigger some sort of modal, drawer, or dialogue that provides information about the competition `metadata`. This info can be pulled from the API like so: 
-- PLEASE PLEASE PLEASE test for any runtime errors. This can happen sometimes if there's a null state value that is used in another component. So when designing components, keep that in mind!
  ` 
 getMetaData(competitionName).then((res) => {
     setMetaData(res.data);
 })`
+- PLEASE PLEASE PLEASE test for any runtime errors. This can happen sometimes if there's a null state value that is used in another component. So when designing components, keep that in mind!
+
 
 
 ## How does the state management work for the portal?
