@@ -16,4 +16,10 @@ Began work on the new AI competitions portal
 
 ### SP24 
 
+***
+
+### FA26
+
+Began overhaul and modernization effort
+
    
