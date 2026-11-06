@@ -1,25 +1,13 @@
 # Welcome to the acm-ai-site wiki!
 
-This is where you will find everything you need to know about managing the website from a development standpoint and the objectives of each feature we implement. This will only help you and other devs to stay up to date and consistent. Below is a general timeline of updates that were made since Spring 2023. 
+This is essentially the documentation for both this [acm-ai-site](https://github.com/acmucsd/acm-ai-site/) repository and the [acm-ai-api](https://github.com/acmucsd/acm-ai-api/). This is where you will find everything you need to know about managing the website and api from a development standpoint and the objectives of each feature we implement. Please reference and maintain this wiki to keep everything consistent for our competitions and development teams.
 
-## Timeline
+## Current Wiki Status
+> [!CAUTION]
+> The current wiki needs significant updating and new pages. Please help add to and improve our documentation!
 
-### SP2023 - FA23 
-ACM AI website underwent massive redesigns to all pages (Will and Sam) 
-
-***
-
-### WI24
-Began work on the new AI competitions portal 
-
-***
-
-### SP24 
-
-***
-
-### FA26
-
-Began overhaul and modernization effort
-
+## Pages:
+#### Competitions Documentation
+ - [Competitions Portal](https://github.com/acmucsd/acm-ai-site/wiki/Competitions-Portal)
+#### API Documentation
    
