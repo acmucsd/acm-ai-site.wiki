@@ -8,7 +8,7 @@ Make sure that you have the acm-ai-site and acm-ai folders open in your workspac
 
 
 # The competitions portal 
-The goal of the competitions portal is to provide a way to streamline how ACM AI carries out its annual competitions. Here's a couple of screenshots of the work in progress as of Spring 2024. 
+The goal of the competitions portal is to provide a way to streamline how ACM AI carries out its annual competitions. It may remind you of existing systems like Kaggle. Here are a couple of older screenshots from 2024:
 
 ![image](https://github.com/acmucsd/acm-ai-site/assets/91165559/e3fe258c-a290-4146-8f01-1b98a15a9242)
 ![image](https://github.com/acmucsd/acm-ai-site/assets/91165559/dda00934-cb6c-4adc-9636-fe3a9fd0d4d2)
