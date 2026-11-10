@@ -1,0 +1,8 @@
+# Summary
+
+ACM AI's signature competition events require a lot of infrastructure. We have a Kaggle-style leaderboard and a portal where participants sign up and submit their model/code/predictions. Please refer to the documentation on this wiki for how we have our infrastructure set up!
+
+Importantly, this is separate from any competition team work, like the eval server and any other software needed to run the comp. When developing for the competition, make sure you work with our existing API and website!
+
+See:
+ - [Competitions Portal](https://github.com/acmucsd/acm-ai-site/wiki/Competitions-Portal)
