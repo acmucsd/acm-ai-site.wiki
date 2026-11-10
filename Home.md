@@ -8,6 +8,7 @@ This is essentially the documentation for both this [acm-ai-site](https://github
 
 ## Pages:
 #### Competitions Documentation
+ - [Introduction](https://github.com/acmucsd/acm-ai-site/wiki/Introduction-to-ACM-AI's-Competitions)
  - [Competitions Portal](https://github.com/acmucsd/acm-ai-site/wiki/Competitions-Portal)
 #### API Documentation
    
