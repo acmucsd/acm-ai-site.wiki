@@ -6,3 +6,6 @@ Importantly, this is separate from any competition team work, like the eval serv
 
 See:
  - [Competitions Portal](https://github.com/acmucsd/acm-ai-site/wiki/Competitions-Portal)
+ - [Connecting an Eval Server](https://github.com/acmucsd/acm-ai-site/wiki/Connecting-an-Eval-Server)
+ - [Adding a Competition](https://github.com/acmucsd/acm-ai-site/wiki/Adding-a-Competition)
+ - [Running a Competition](https://github.com/acmucsd/acm-ai-site/wiki/Running-a-Competition)
