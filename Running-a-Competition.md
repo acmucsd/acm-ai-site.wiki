@@ -34,7 +34,7 @@ This is our checklist for the site side of a competition, from setup to clean-up
 - [ ] For `public_private` competitions, turn on Show Private Scores. The leaderboard switches to the private score, which decides the final ranking.
 - [ ] Check the final leaderboard to make sure nothing has gone wrong!
 
-## After
+## After (Congratulations!)
 
 - [ ] Leave the competition in the portal for a bit, or turn off Show in Portal to show the "We will be back soon" page.
 - [ ] Update the competition card with final stats! 
