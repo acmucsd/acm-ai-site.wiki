@@ -32,7 +32,7 @@ Make sure to keep the wording consistent! Try to use the same words so everyone 
 
 | Term | Meaning |
 |---|---|
-| Submission | One uploaded file. The API stores it as an entry (`competitionEntry`) |
+| Submission | One uploaded file, which the API stores as `competitionEntry` |
 | Eval server | The competition team's scoring service |
 | Evaluator | The competition setting that picks an eval server |
 | Division | A team category, stored as `teamGroups` |
