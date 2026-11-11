@@ -21,3 +21,4 @@ This wiki documents the [acm-ai-site](https://github.com/acmucsd/acm-ai-site/) a
 | [Leaderboard](https://github.com/acmucsd/acm-ai-site/wiki/Leaderboard) | Look up how teams are ranked and which scores show |
 | [API and Data Model](https://github.com/acmucsd/acm-ai-site/wiki/API-and-Data-Model) | Find the API's models, routers and auth rules |
 | [Deployment and Operations](https://github.com/acmucsd/acm-ai-site/wiki/Deployment-and-Operations) | See how the site and API get deployed |
+| [For AI Agents](https://github.com/acmucsd/acm-ai-site/wiki/For-AI-Agents) | Give a coding agent our rules and the context it doesn't have |

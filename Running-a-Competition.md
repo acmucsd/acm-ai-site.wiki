@@ -4,7 +4,7 @@ This is our checklist for the site side of a competition, from setup to clean-up
 
 ## Do weeks before! "Start early and start often"
 
-- [ ] Pick the name. See [Adding a Competition](https://github.com/acmucsd/acm-ai-site/wiki/Adding-a-Competition#pick-the-name-carefully).
+- [ ] Pick the name. See [Adding a Competition](https://github.com/acmucsd/acm-ai-site/wiki/Adding-a-Competition#picking-the-name).
 - [ ] Decide how scores get in (eval server, tournament upload or by hand). This decides the leaderboard type.
 - [ ] Create the competition in the admin portal. Set the dates, team sizes, cooldown, submission file name and divisions.
 - [ ] Write the description. It's Markdown that shows on the landing page.

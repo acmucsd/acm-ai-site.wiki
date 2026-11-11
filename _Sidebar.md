@@ -16,3 +16,6 @@
 
 #### Update the wiki
 - [Editing this Wiki](https://github.com/acmucsd/acm-ai-site/wiki/Editing-this-Wiki)
+
+#### For AI agents
+- [For AI Agents](https://github.com/acmucsd/acm-ai-site/wiki/For-AI-Agents)
