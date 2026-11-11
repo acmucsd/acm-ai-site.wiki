@@ -6,7 +6,7 @@ Anyone on the dev team can edit this wiki, so please help us keep it up to date!
 
 - If your PR changes routes, settings, environment variables or setup steps, please update the page it affects before you merge.
 - Delete anything that's wrong or no longer used.
-- When a new member joins, have them follow [Local Development Setup](https://github.com/acmucsd/acm-ai-site/wiki/Local-Development-Setup). If they run into to trouble setting up, you can add to that page!
+- When a new member joins, have them follow [Local Development Setup](https://github.com/acmucsd/acm-ai-site/wiki/Local-Development-Setup). If they run into trouble setting up, you can add to that page!
 
 ## What belongs in this wiki?
 

@@ -32,7 +32,7 @@ This is our checklist for the site side of a competition, from setup to clean-up
 - [ ] Turn off Submissions Enabled at the deadline. **IMPORTANT: The end date does NOT close submissions on its own.**
 - [ ] For tournament competitions, run the tournament and upload the results.
 - [ ] For `public_private` competitions, turn on Show Private Scores. The leaderboard switches to the private score, which decides the final ranking.
-- [ ] Check the final leaderboard to make sure nothing has gone wrong!
+- [ ] Check the final leaderboard against the eval server or tournament results to make sure nothing has gone wrong!
 
 ## After (Congratulations!)
 

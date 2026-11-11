@@ -1,52 +1,37 @@
-# Setting up the dev environment 
-Make sure that you have the acm-ai-site and acm-ai folders open in your workspace. 
+# Competitions Portal
 
-1. Navigate to MongoDB and set up your account with your acmucsd email if you haven't already 
-2. Verify that your local cluster is set up. Refer to this README https://github.com/acmucsd/acm-ai-api
-3. In the acm-ai-api root directory, execute `npm run dev` which should spin up the database and server localhost:9000# 
-4. In the acm-ai-site root directory,execute run `npm run start` which should launch the app on localhost:3000
+The portal at `/portal` is where participants register for our current competition, make or join a team, and submit. Leaderboards have their own page, [Leaderboard](https://github.com/acmucsd/acm-ai-site/wiki/Leaderboard).
 
+The code is in [`src/pages/Competitions/CompetitionPortalPage/`](https://github.com/acmucsd/acm-ai-site/tree/main/src/pages/Competitions/CompetitionPortalPage) on the site, and in the API's [competitions](https://github.com/acmucsd/acm-ai-api/blob/master/src/routes/v1/competitions/index.ts) and [teams](https://github.com/acmucsd/acm-ai-api/blob/master/src/routes/v1/teams/index.ts) routers. All of the page's state lives in the `CompetitionPortal` component and gets passed down as props, with no caching.
 
-# The competitions portal 
-The goal of the competitions portal is to provide a way to streamline how ACM AI carries out its annual competitions. It may remind you of existing systems like Kaggle. Here are a couple of older screenshots from 2024:
+## Which competition it shows
 
-![image](https://github.com/acmucsd/acm-ai-site/assets/91165559/e3fe258c-a290-4146-8f01-1b98a15a9242)
-![image](https://github.com/acmucsd/acm-ai-site/assets/91165559/dda00934-cb6c-4adc-9636-fe3a9fd0d4d2)
-![image](https://github.com/acmucsd/acm-ai-site/assets/91165559/fbeb6e40-1e7a-47d5-9423-d3e7e4b4913a)
+The portal shows the one competition with Show in Portal on. Turning it on for one competition turns it off for the rest. With none on, the site shows a "We will be back soon" page.
 
+## Pages
 
-## What are its features?
-- Provides summary statistics of a user's team including a score history graph
-- Displays the members in the team
-- Gives users ability to upload a submission with a description. In previous years, the users were able to add tags however there isn't a use for it yet so the tag is being used to record the name of the person who submitted. 
-- Users can search for a team to join via a shareable passcode
-- Leaderboard of rankings 
-- Ability to view submission history and match history 
+| URL | Page | Folder in `src/pages/` |
+|---|---|---|
+| `/competitions` | List of past and current competitions | `CompetitionsPage` |
+| `/competitions/:name` | Landing page with the description and Register and Leaderboard buttons | `Competitions/CompetitionLandingPage` |
+| `/portal` | The portal | `Competitions/CompetitionPortalPage` |
+| `/competitions/:name/upload` | Submission upload | `Competitions/CompetitionUploadPage` |
+| `/competitions/:name/leaderboard` | Leaderboard on its own page | `Competitions/CompetitionLeaderboardPage` |
 
-## What needs to be finished for the 2024 academic year?
-- The biggest one is to OPTIMIZE the portal `index.tsx` state management. Due to time constraints, we were trying to push out an MVP (minimum viable product) so there was a bit of prop drilling unfortunately. Although it's not extensive, it's not fun to look at nor work with. React context might be a viable solution to help make state management and development much easier for future iterations. Alternatively, React-Redux is an old but proven way to make custom state management.
-- Secondly, the app needs to avoid frequent refreshes on recurrent page navigations within the portal. Find a way to cache responses to mitigate api requests. 
-- No testing was done yet for the submission uploads or submission history since the test eval servers were never hosted (sad)
-- The match history page has no UI at all at the moment
-- The upload submission section has a bug where it displays the incorrect remaining time until the submission deadline 
-- A help button to trigger some sort of modal, drawer, or dialogue that provides information about the competition `metadata`. This info can be pulled from the API like so: 
- ` 
-getMetaData(competitionName).then((res) => {
-    setMetaData(res.data);
-})`
-- PLEASE PLEASE PLEASE test for any runtime errors. This can happen sometimes if there's a null state value that is used in another component. So when designing components, keep that in mind!
+The cards on `/competitions` come from `src/pages/CompetitionsPage/competitionsData.json`, not the database, so we add a card by hand for each new competition.
 
+## Registering and teams
 
+Participants have to be logged in. The landing page shows a Register button while submissions are enabled, and the portal prompts unregistered users too.
 
-## How does the state management work for the portal?
-The idea is that upon first page load, the app needs to check for user authentication. If the user isn't registered for the competition, they receive a prompt to participate. If verified, the portal will the give the user the ability to form their own team or join one. 
+A registered user with no team can create one, picking a division if the competition has them, or join one from the Find Teams tab with its join code. Members find the code under the Invite button. Teams can't be created after the end date. Team names are unique across all competitions, so a name from a past competition can't be reused.
 
-### If a user joins a team
-The page will force a partial reload of the stats and other data to retrieve the teamInfo and ranking information from the MongoDB schemas. 
-other interactions such as making a submission and navigation between pages will also perform page reloads. Again, how the future dev team wants to handle reloads is up to them.
+## Submitting
 
-### If a user leave a team
-The page will again force a reload to reset the page to the default screen to join a team or make a new one.
+The Upload button on the My Team tab goes to `/competitions/:name/upload`. The file name must match the competition's `submissionFileName` glob, like `submission.csv` or `*.zip`, and the file must be 80 MB or smaller.
 
+Submissions are rejected while Submissions Enabled is off or the team's cooldown hasn't passed. The cooldown (`submissionCooldown`, in seconds, default 60) counts from the team's last submission, failed ones included. The start and end dates don't close submissions, so remember to turn off Submissions Enabled at the deadline!
 
+If the competition has an evaluator, the file goes to that eval server and the score comes back in the same request. See [Connecting an Eval Server](https://github.com/acmucsd/acm-ai-site/wiki/Connecting-an-Eval-Server). The API then saves the submission and uploads the file to S3. Some older comps have hardcoded setups here (see [Code that checks competition names](https://github.com/acmucsd/acm-ai-site/wiki/Adding-a-Competition#code-that-checks-competition-names)).
 
+Afterwards the participant lands back on the portal, where the My Team tab shows the latest result and the eval server's message.

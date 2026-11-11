@@ -18,7 +18,7 @@ Scores come from an eval server when a team submits, from a results upload in th
 
 The API drops disqualified teams and sorts the rest by their latest score, highest first, or lowest first for `mse`.
 
-For `public_private`, teams are ranked by public score until Show Private Scores is on. Private scores aren't sent at all until the setting is on because the private score should determine the final ranking.
+For `public_private`, teams are ranked by public score until Show Private Scores is on. Private scores aren't sent at all until the setting is on, so teams can't tune their models to the scores that decide the final ranking.
 
 ## Leaderboard types
 
