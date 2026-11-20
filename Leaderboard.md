@@ -2,6 +2,16 @@
 
 Every competition has a leaderboard at `/competitions/:name/leaderboard`, and the portal shows the same table in its Leaderboard tab. Both read the same API route `GET /v1/competitions/:competitionName/leaderboard`, which needs no login. The columns are defined in [`leaderboardColumns.tsx`](https://github.com/acmucsd/acm-ai-site/blob/main/src/pages/Competitions/CompetitionPortalPage/leaderboardColumns.tsx).
 
+```mermaid
+flowchart LR
+    eval[Eval server scores a submission] --> scores
+    upload[Results upload] --> scores
+    hand[Admin sets a score by hand] --> scores
+    scores[(Each team's score lists)] --> route[Leaderboard API route ranks teams by latest score]
+    route --> page[Leaderboard page]
+    route --> tab[Portal Leaderboard tab]
+```
+
 ## Where scores come from
 
 Each team has an array of scores, where the latest score appended is used on the leaderboard.

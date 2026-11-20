@@ -20,15 +20,21 @@ Competitions are linked to everything else by their name (`competitionName`, a s
 | `competitionTeam` | A team: members, join code, division, score histories, submission list, disqualified flag |
 | `competitionEntry` | One submission: team, S3 path, status, scores, eval server result |
 
-How they connect:
+This is how they connect: (each arrow is labeled with what the link stores):
 
-- A `competitionUser` points to its team by ObjectId.
-- A team lists its members by username and its submissions by entry ObjectId (`submitHistory`).
-- An entry points to its team by ObjectId.
+```mermaid
+flowchart TB
+    cu[competitionUser]
+    team[competitionTeam]
+    entry[competitionEntry]
+    cu -->|ObjectId| team
+    team <-->|ObjectIds| entry
+    cu -->|username| user[User]
+    team -->|usernames| user
+    cu & team & entry -->|competitionName| comp[ModelingCompetition]
+```
 
-A few things that might trip you up:
-
-- Team names are unique across all competitions, not per competition.
+Notes:
 - Scores are arrays that grow with each new score. See [Leaderboard](https://github.com/acmucsd/acm-ai-site/wiki/Leaderboard#where-scores-come-from) for which ones each leaderboard type uses.
 - Entry `status` is a number: 0 uploading, 1 uploaded, 2 verified (scored), 3 failed.
 

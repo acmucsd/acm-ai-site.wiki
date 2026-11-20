@@ -4,6 +4,24 @@ For each competition, the comp team will build an eval server (scoring service),
 
 The contract covers scoring one submission at a time, which fits competitions where a file can be scored on its own, like a predictions CSV. For tournament-style competitions where submissions play each other, see [Adding a Competition](https://github.com/acmucsd/acm-ai-site/wiki/Adding-a-Competition#how-scores-get-in).
 
+Here's one successful submission:
+
+```mermaid
+sequenceDiagram
+    participant Site
+    participant API
+    participant Eval as Eval server
+    participant DB as MongoDB and S3
+    Site->>API: Upload file
+    API->>API: Check login, team, cooldown and file
+    API->>Eval: POST /score with the file
+    Eval-->>API: Status and scores
+    API->>DB: Save entry and file, add scores if SCORED
+    API-->>Site: Result without the private score
+```
+
+If the eval server errors or doesn't reply, the participant gets an error and theres no saving in the DB.
+
 ## Configuring the API
 
 The API reads its eval servers from the `EVALUATORS` environment variable. It should be a JSON object keyed by name:
