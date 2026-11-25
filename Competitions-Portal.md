@@ -24,7 +24,7 @@ The cards on `/competitions` come from `src/pages/CompetitionsPage/competitionsD
 
 Participants have to be logged in. The landing page shows a Register button while submissions are enabled, and the portal prompts unregistered users too.
 
-A registered user with no team can create one, picking a division if the competition has them, or join one from the Find Teams tab with its join code. Members find the code under the Invite button. Teams can't be created after the end date. Team names are unique across all competitions, so a name from a past competition can't be reused.
+A registered user with no team can create one, picking a division if the competition has them, or join one from the Find Teams tab with its join code. Members find the code under the Invite button. Teams can't be created after the end date.
 
 ## Submitting
 
